@@ -57,11 +57,9 @@ class Library:
         self.active_loans = []
         self.loan_history = []
         
-        # Create data directory if it doesn't exist
         if not os.path.exists('data'):
             os.makedirs('data')
             
-        # Load initial data
         self.load_books_from_file("books.xlsx")
         self.load_members_from_file("members.xlsx")
         self.load_loans_from_file("data/loans.xlsx")
@@ -95,7 +93,6 @@ class Library:
         self.loan_history.append(loan)
         pub.available -= 1
         
-        # Save to files
         self._save_loans_to_file()
         self._save_books_to_file()
         
@@ -117,7 +114,6 @@ class Library:
                 loan.publication.available += 1
                 self.active_loans.remove(loan)
                 
-                # Save to files
                 self._save_loans_to_file()
                 self._save_books_to_file()
                 
@@ -187,7 +183,6 @@ class Library:
                             category=row['Category'],
                             quantity=int(row['Quantity'])
                         )
-                        # Calculate available copies
                         active_loans = sum(1 for loan in self.active_loans 
                                           if loan.publication.title.lower() == row['Title'].lower())
                         book.available = book.quantity - active_loans
@@ -253,7 +248,7 @@ class Library:
 
             wb = load_workbook(filename)
             ws = wb.active
-            column_widths = {"A": 20, "B": 18, "C": 25}  # กำหนดความกว้างคอลัมน์ตามต้องการ
+            column_widths = {"A": 20, "B": 18, "C": 25}
             for col, width in column_widths.items():
                 ws.column_dimensions[col].width = width
 
@@ -284,7 +279,7 @@ class Library:
             wb = load_workbook(filenames)
             ws = wb.active
 
-            column_widths = {"A": 56, "B": 25, "C": 15, "D": 25, "E": 22, "F": 10, "G": 10}  # ปรับขนาดคอลัมน์
+            column_widths = {"A": 56, "B": 25, "C": 15, "D": 25, "E": 22, "F": 10, "G": 10}
             for col, width in column_widths.items():
                 ws.column_dimensions[col].width = width
 
@@ -358,3 +353,4 @@ if __name__ == "__main__":
             break
         else:
             print("Invalid choice.")
+
